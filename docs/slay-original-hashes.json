@@ -1,0 +1,70 @@
+﻿[
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\index.html",
+        "Hash":  "80D9D24B10E23B7F89D3D27A7FD7B41C1309E92AA1C763700652C06BFE6BFCBE"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\Build\\Slay-game.data",
+        "Hash":  "F2820BC0E6BD5521DF13F79A7E39F4F0CAF12C5347ED76AC6228480E92743677"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\Build\\Slay-game.framework.js",
+        "Hash":  "8AD83D0929833A3BD420F16A951442201494FF505F8F99E21329241D25018F31"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\Build\\Slay-game.loader.js",
+        "Hash":  "95D413EC942C6764EE89174A13DA7A4C7F80567F6A4FB43992A6E8273C3B93D2"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\Build\\Slay-game.wasm",
+        "Hash":  "32CAC12042378C71953CBC03A69E13319F26460EF08C0E05824F4F2F84714D67"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\favicon.ico",
+        "Hash":  "9C13BEB90EE8F70580D52A21D5233970D1C89E71E4A34A462C22610941C3C77F"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\fullscreen-button.png",
+        "Hash":  "21221581673A54B8139D408D4A3F8D2B879E86827D4B6FC53B995FF7A99EE3E9"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\MemoryProfiler.png",
+        "Hash":  "0CE87BE20D0C24AB6CB73B57DE2004DA261CC2A641E69319C6AE3FE11FC85483"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\progress-bar-empty-dark.png",
+        "Hash":  "BBEE7131AFE8A3365906240D89184DC86234C119467F390BC4BC6802328FDB4D"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\progress-bar-empty-light.png",
+        "Hash":  "143696C060AD43D6C30F19FF5F49000927A139A2A1E4C9F45FAFAA2B90D7D2BE"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\progress-bar-full-dark.png",
+        "Hash":  "3306A6244DCB3926FCA38A28E3CED589DF8FF1BEED955EB17C0BBF01C918BC62"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\progress-bar-full-light.png",
+        "Hash":  "12395EA785480C5CDF12FADE6E6CBF49666D5BB1CEF7240C113DBCBA6BDC5C87"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\style.css",
+        "Hash":  "53080C2B597E94C25FFCCBB95DD6DE27F71159E18623CC33B375C203233F5A20"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\unity-logo-dark.png",
+        "Hash":  "C1B72D26C096487DABC948B54BC203F8DAC7ED4E3F5733918798E858ACB4B159"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\unity-logo-light.png",
+        "Hash":  "002990AEA0D946833CADC1519D5B7E50A4570BD537A0517DD79A59D3EEC84DA7"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\webgl-logo.png",
+        "Hash":  "B30C3AF2A4538C6EDF5F2411953760641DFA257F2A4CC5B88D671AA243B1F12F"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Slay-game\\TemplateData\\webmemd-icon.png",
+        "Hash":  "C56F5494640CEDDA273AAD38D58E6AB9DA625D5B3F4D875C0FF92C6192A569C2"
+    }
+]

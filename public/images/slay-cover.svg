@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="22" cy="22" r="2" fill="#ffd693" opacity=".22"/></pattern>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="8" flood-color="#6d211f" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="800" height="500" fill="#c54e40"/><rect width="800" height="500" fill="url(#dots)"/>
+  <circle cx="400" cy="250" r="186" fill="#db6950"/>
+  <g stroke="#f3c773" stroke-width="5" fill="none"><path d="M30 87V30h57M713 30h57v57M30 413v57h57M713 470h57v-57"/></g>
+  <g transform="translate(84 0)"><path d="M29 0v68" stroke="#f6cb7f" stroke-width="4"/><rect x="0" y="67" width="58" height="77" rx="27" fill="#efaa60"/><path d="M20 72q-10 32 0 67m19-67q10 32 0 67" stroke="#ce5a40" stroke-width="3" fill="none"/><path d="M29 145v30m-7-7v16m14-16v16" stroke="#f6cb7f" stroke-width="4"/></g>
+  <g transform="translate(652 0)"><path d="M29 0v106" stroke="#f6cb7f" stroke-width="4"/><rect x="0" y="105" width="58" height="77" rx="27" fill="#efaa60"/><path d="M20 110q-10 32 0 67m19-67q10 32 0 67" stroke="#ce5a40" stroke-width="3" fill="none"/><path d="M29 183v30m-7-7v16m14-16v16" stroke="#f6cb7f" stroke-width="4"/></g>
+  <g filter="url(#shadow)">
+    <g transform="translate(222 111) rotate(-18 105 145)"><rect width="210" height="292" rx="19" fill="#fce8b5"/><rect x="12" y="12" width="186" height="268" rx="12" fill="#a73c36" stroke="#efbe6c" stroke-width="3"/><path d="m105 57 58 89-58 89-58-89Z" fill="#eac17a"/><path d="m105 101 29 45-29 45-29-45Z" fill="#c7563e"/></g>
+    <g transform="translate(368 79) rotate(12 105 145)"><rect width="210" height="292" rx="19" fill="#fff2cd"/><rect x="12" y="12" width="186" height="268" rx="12" fill="none" stroke="#e1ac5c" stroke-width="3"/><path d="m105 66 73 80-73 80-73-80Z" fill="#c84f3e"/><text x="105" y="169" text-anchor="middle" font-size="66" font-weight="bold" font-family="Microsoft YaHei, sans-serif" fill="#ffdda0">福</text><path d="m34 35 5 12 13 4-13 4-5 13-4-13-13-4 13-4Zm141 187 5 12 13 4-13 4-5 13-4-13-13-4 13-4Z" fill="#db9d50"/></g>
+  </g>
+  <g fill="#ffdb96"><path d="m173 307 6 18 19 6-19 6-6 19-6-19-19-6 19-6Zm442 23 6 18 19 6-19 6-6 19-6-19-19-6 19-6Z"/><circle cx="573" cy="72" r="7"/><circle cx="176" cy="222" r="6"/></g>
+</svg>

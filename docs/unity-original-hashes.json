@@ -1,0 +1,138 @@
+[
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\index.html",
+        "Hash":  "882807EB56EFFC9D1BCFC1756CC88566B38D1A7532BA7ED33D55D32A95A2DC7E"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\Build\\Arrow-game.data",
+        "Hash":  "57E499DA75BC1AB481C77A768C3F9F73711FFA3958587AACA1C00FFC6CE039C4"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\Build\\Arrow-game.framework.js",
+        "Hash":  "E3B26A952798D793E2F892527A6055676819E51862BB28A5C27EA4F5E62B89C6"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\Build\\Arrow-game.loader.js",
+        "Hash":  "95D413EC942C6764EE89174A13DA7A4C7F80567F6A4FB43992A6E8273C3B93D2"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\Build\\Arrow-game.wasm",
+        "Hash":  "C5838E938C4D9F50CA567B1F156CC0A511FAD38C01B0D7FD39C3AFE5191933C0"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\favicon.ico",
+        "Hash":  "9C13BEB90EE8F70580D52A21D5233970D1C89E71E4A34A462C22610941C3C77F"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\fullscreen-button.png",
+        "Hash":  "21221581673A54B8139D408D4A3F8D2B879E86827D4B6FC53B995FF7A99EE3E9"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\MemoryProfiler.png",
+        "Hash":  "0CE87BE20D0C24AB6CB73B57DE2004DA261CC2A641E69319C6AE3FE11FC85483"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\progress-bar-empty-dark.png",
+        "Hash":  "BBEE7131AFE8A3365906240D89184DC86234C119467F390BC4BC6802328FDB4D"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\progress-bar-empty-light.png",
+        "Hash":  "143696C060AD43D6C30F19FF5F49000927A139A2A1E4C9F45FAFAA2B90D7D2BE"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\progress-bar-full-dark.png",
+        "Hash":  "3306A6244DCB3926FCA38A28E3CED589DF8FF1BEED955EB17C0BBF01C918BC62"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\progress-bar-full-light.png",
+        "Hash":  "12395EA785480C5CDF12FADE6E6CBF49666D5BB1CEF7240C113DBCBA6BDC5C87"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\style.css",
+        "Hash":  "53080C2B597E94C25FFCCBB95DD6DE27F71159E18623CC33B375C203233F5A20"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\unity-logo-dark.png",
+        "Hash":  "C1B72D26C096487DABC948B54BC203F8DAC7ED4E3F5733918798E858ACB4B159"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\unity-logo-light.png",
+        "Hash":  "002990AEA0D946833CADC1519D5B7E50A4570BD537A0517DD79A59D3EEC84DA7"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\webgl-logo.png",
+        "Hash":  "B30C3AF2A4538C6EDF5F2411953760641DFA257F2A4CC5B88D671AA243B1F12F"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\Arrow-game\\TemplateData\\webmemd-icon.png",
+        "Hash":  "C56F5494640CEDDA273AAD38D58E6AB9DA625D5B3F4D875C0FF92C6192A569C2"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\index.html",
+        "Hash":  "04A8B7018A72CBEEC89CF77E96D480EAB01A3AE7913C501CD38EF031982EA8FB"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\Build\\card-game.data",
+        "Hash":  "619373A06232922D16CC605B6F230D7C58AEC46B21F8DBB1CF6380AA93B10237"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\Build\\card-game.framework.js",
+        "Hash":  "96469BEDFE60A72A64B6D497055C07AC6B7BFA6FA323FB8E55D0EF356F14031E"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\Build\\card-game.loader.js",
+        "Hash":  "95D413EC942C6764EE89174A13DA7A4C7F80567F6A4FB43992A6E8273C3B93D2"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\Build\\card-game.wasm",
+        "Hash":  "67066645AB929CD80A7FC5408D696C4A88D28E892B8A8A3D32CB1224CA8E8A84"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\favicon.ico",
+        "Hash":  "9C13BEB90EE8F70580D52A21D5233970D1C89E71E4A34A462C22610941C3C77F"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\fullscreen-button.png",
+        "Hash":  "21221581673A54B8139D408D4A3F8D2B879E86827D4B6FC53B995FF7A99EE3E9"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\MemoryProfiler.png",
+        "Hash":  "0CE87BE20D0C24AB6CB73B57DE2004DA261CC2A641E69319C6AE3FE11FC85483"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\progress-bar-empty-dark.png",
+        "Hash":  "BBEE7131AFE8A3365906240D89184DC86234C119467F390BC4BC6802328FDB4D"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\progress-bar-empty-light.png",
+        "Hash":  "143696C060AD43D6C30F19FF5F49000927A139A2A1E4C9F45FAFAA2B90D7D2BE"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\progress-bar-full-dark.png",
+        "Hash":  "3306A6244DCB3926FCA38A28E3CED589DF8FF1BEED955EB17C0BBF01C918BC62"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\progress-bar-full-light.png",
+        "Hash":  "12395EA785480C5CDF12FADE6E6CBF49666D5BB1CEF7240C113DBCBA6BDC5C87"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\style.css",
+        "Hash":  "53080C2B597E94C25FFCCBB95DD6DE27F71159E18623CC33B375C203233F5A20"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\unity-logo-dark.png",
+        "Hash":  "C1B72D26C096487DABC948B54BC203F8DAC7ED4E3F5733918798E858ACB4B159"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\unity-logo-light.png",
+        "Hash":  "002990AEA0D946833CADC1519D5B7E50A4570BD537A0517DD79A59D3EEC84DA7"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\webgl-logo.png",
+        "Hash":  "B30C3AF2A4538C6EDF5F2411953760641DFA257F2A4CC5B88D671AA243B1F12F"
+    },
+    {
+        "Path":  "D:\\GameDevelopment\\MyGamePortal\\public\\games\\card-game\\TemplateData\\webmemd-icon.png",
+        "Hash":  "C56F5494640CEDDA273AAD38D58E6AB9DA625D5B3F4D875C0FF92C6192A569C2"
+    }
+]
