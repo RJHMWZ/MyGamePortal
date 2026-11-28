@@ -12,7 +12,7 @@ const server = await createServer({
 });
 try {
   const cases = [
-    ["/", "/src/pages/Home.jsx", "/", "精选推荐"],
+    ["/", "/src/pages/Home.jsx", "/", "打开就玩"],
     [
       "/games?category=Casual",
       "/src/pages/Games.jsx",
@@ -20,7 +20,7 @@ try {
       "这个分类正在准备中",
     ],
     ["/games?q=Card", "/src/pages/Games.jsx", "/games", "Card Game"],
-    ["/games?q=春节", "/src/pages/Games.jsx", "/games", "Slay the Nian"],
+    ["/games?q=春节", "/src/pages/Games.jsx", "/games", "爆竹驱年"],
     ["/games/slay-game", "/src/pages/GameDetail.jsx", "/games/:id", "春节卡牌"],
     [
       "/play/slay-game",
@@ -55,6 +55,13 @@ try {
       ),
     );
     assert.ok(html.includes(expected), url);
+    if (url === "/") {
+      assert.equal((html.match(/class="game-card /g) || []).length, 2);
+      assert.ok(html.includes('href="/play/slay-game"'));
+      assert.ok(html.includes('href="/play/card-game"'));
+      assert.ok(html.includes('href="/play/arrow-game"'));
+      assert.ok(!html.includes("热门游戏"));
+    }
     console.log(`组件渲染通过 ${url}`);
   }
 } finally {

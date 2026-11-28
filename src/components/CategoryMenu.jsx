@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Spade, Puzzle, Coffee, Layers, Flag, LayoutGrid } from "lucide-react";
 import { categories } from "../data/games";
+import { catalog } from "../data/catalog";
 const icons = {
   cards: Spade,
   puzzle: Puzzle,
@@ -9,10 +10,13 @@ const icons = {
   flag: Flag,
 };
 export default function CategoryMenu({ selected, onSelect, tiles = false }) {
+  const available = categories.filter((category) =>
+    catalog.some((game) => game.category === category.id),
+  );
   if (tiles)
     return (
       <div className="category-tiles">
-        {categories.map((category) => {
+        {available.map((category) => {
           const Icon = icons[category.icon];
           return (
             <Link
@@ -33,16 +37,18 @@ export default function CategoryMenu({ selected, onSelect, tiles = false }) {
   return (
     <div className="category-menu" aria-label="游戏分类">
       <button
+        aria-pressed={!selected}
         className={!selected ? "selected" : ""}
         onClick={() => onSelect("")}
       >
         <LayoutGrid size={17} />
         全部游戏
       </button>
-      {categories.map((category) => {
+      {available.map((category) => {
         const Icon = icons[category.icon];
         return (
           <button
+            aria-pressed={selected === category.id}
             key={category.id}
             className={selected === category.id ? "selected" : ""}
             onClick={() => onSelect(category.id)}

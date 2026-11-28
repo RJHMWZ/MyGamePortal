@@ -13,7 +13,9 @@ export function selectGames({
     .filter(
       (g) =>
         (!category || g.category === category) &&
-        g.name.toLowerCase().includes(query.trim().toLowerCase()) &&
+        `${g.name} ${g.displayName || ""}`
+          .toLowerCase()
+          .includes(query.trim().toLowerCase()) &&
         (!featured || g.featured),
     )
     .sort((a, b) =>

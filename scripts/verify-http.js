@@ -14,7 +14,7 @@ for (const route of [
 ]) {
   const response = await fetch(new URL(route, base));
   assert.equal(response.status, 200, route);
-  assert.match(await response.text(), /MyGamePortal/, route);
+  assert.match(await response.text(), /黑马游戏社/, route);
 }
 const response = await fetch(new URL("/game-manifest.json", base));
 assert.equal(response.status, 200);

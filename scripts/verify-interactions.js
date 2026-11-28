@@ -103,12 +103,24 @@ try {
     ),
   );
   assert.deepEqual(active(), ["卡牌游戏"]);
-  await click(
-    [...host.querySelectorAll(".category-menu button")].find(
+  assert.equal(
+    [...host.querySelectorAll(".category-menu button")].some(
       (a) => a.textContent === "休闲游戏",
     ),
+    false,
   );
-  assert.deepEqual(active(), ["休闲游戏"]);
+  assert.equal(
+    [...host.querySelectorAll("nav a")].some(
+      (a) => a.textContent === "休闲游戏",
+    ),
+    false,
+  );
+  await click(
+    [...host.querySelectorAll(".category-menu button")].find(
+      (a) => a.textContent === "益智游戏",
+    ),
+  );
+  assert.deepEqual(active(), ["益智游戏"]);
   await click(
     [...host.querySelectorAll("nav a")].find(
       (a) => a.textContent === "全部游戏",
@@ -182,6 +194,37 @@ try {
   );
   console.log(
     "输入法检查通过：组词不修改 URL，提交汉字后搜索；选词 Enter 不提交表单，英文输入正常。",
+  );
+
+  const { default: Home } = await server.ssrLoadModule("/src/pages/Home.jsx");
+  await mount(
+    React.createElement(MemoryRouter, null, React.createElement(Home)),
+  );
+  await click(host.querySelector('button[aria-label="主推：翻牌整理"]'));
+  assert.equal(host.querySelector(".spotlight h2").textContent, "翻牌整理");
+  assert.equal(
+    host.querySelector(".spotlight-actions .primary").getAttribute("href"),
+    "/play/card-game",
+  );
+  await click(host.querySelector('button[aria-label="主推：箭头解围"]'));
+  assert.equal(host.querySelector(".spotlight h2").textContent, "箭头解围");
+  assert.equal(
+    host.querySelectorAll('.spotlight-tab[aria-pressed="true"]').length,
+    1,
+  );
+  assert.equal(
+    new Set(
+      [
+        ...host.querySelectorAll(
+          ".spotlight-actions .primary, .home-library .card-cover",
+        ),
+      ].map((link) => link.getAttribute("href")),
+    ).size,
+    3,
+  );
+  assert.ok(host.querySelector('button[aria-label="开启自动切换"]'));
+  console.log(
+    "主推切换检查通过：标题、开玩入口与其他游戏同步，手动选择停止自动切换。",
   );
 
   const { default: Settings } = await server.ssrLoadModule(

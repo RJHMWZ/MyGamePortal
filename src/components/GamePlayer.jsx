@@ -21,8 +21,8 @@ import {
 import { attachUnityDisplayAdapter } from "../utils/unityDisplayAdapter";
 const labels = {
   checking: "正在检查游戏资源",
-  opening: "正在打开游戏入口",
-  loaded: "入口已打开 · 游戏加载请看画面内提示",
+  opening: "正在加载游戏",
+  loaded: "游戏画面已打开",
   ready: "游戏已就绪",
   error: "加载失败",
 };
@@ -249,8 +249,8 @@ export default function GamePlayer({ game }) {
       </Link>
       <div className="player-heading">
         <div>
-          <span className="eyebrow">给自己一局游戏的时间</span>
-          <h1>{game.name}</h1>
+          <span className="eyebrow">NOW PLAYING</span>
+          <h1>{game.displayName || game.name}</h1>
         </div>
         <span className="player-orientation">
           <Monitor size={17} />
@@ -358,8 +358,8 @@ export default function GamePlayer({ game }) {
           {status === "checking" && (
             <div className="player-overlay">
               <LoaderCircle size={34} className="spin" />
-              <h2>准备好，快乐马上开始</h2>
-              <p>正在核对入口与游戏资源…</p>
+              <h2>正在准备游戏</h2>
+              <p>加载完成后将自动打开游戏画面。</p>
             </div>
           )}
           {status === "error" && (
@@ -383,7 +383,7 @@ export default function GamePlayer({ game }) {
       </section>
       <div className="player-help">
         <div>
-          <h2>游玩小提示</h2>
+          <h2>操作与提示</h2>
           <p>{game.controls || "请参考游戏内操作说明。"}</p>
           <p>
             首次加载需要一点时间。若长时间黑屏或出现内存提示，请关闭其他标签页后重新开始。
@@ -395,9 +395,7 @@ export default function GamePlayer({ game }) {
           </p>
         </div>
         <p>
-          {game.engine === "unity-webgl"
-            ? "Unity 原生加载页面保留；入口打开不代表引擎已完成初始化。"
-            : "游戏在独立页面中运行，加载进度以游戏内提示为准。"}
+          游戏内的进度条显示实际加载进度。遇到问题时可重新加载，或返回游戏库选择其他游戏。
         </p>
       </div>
     </>

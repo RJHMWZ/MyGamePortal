@@ -1,167 +1,268 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Sparkles,
-  Flame,
-  Clock3,
-  Grid2X2,
   Play,
-  MousePointer2,
-  ShieldCheck,
-  Coffee,
+  Pause,
+  Monitor,
+  Smartphone,
+  Sparkles,
+  Gamepad2,
 } from "lucide-react";
 import { catalog } from "../data/catalog";
 import GameGrid from "../components/GameGrid";
-import CategoryMenu from "../components/CategoryMenu";
-function SectionTitle({ icon: Icon, title, text, to }) {
-  return (
-    <div className="section-heading">
-      <div>
-        <h2>
-          <Icon size={23} />
-          {title}
-        </h2>
-        {text && <p>{text}</p>}
-      </div>
-      {to && (
-        <Link className="text-link" to={to}>
-          查看全部
-        </Link>
-      )}
-    </div>
-  );
-}
+import useReducedMotion from "../hooks/useReducedMotion";
+import usePointerSurface from "../hooks/usePointerSurface";
+
+const moods = {
+  "slay-game": {
+    english: "SLAY THE NIAN",
+    genre: "像素风 · 春节卡牌",
+    accent: "#ff8b5c",
+  },
+  "card-game": {
+    english: "SORT CARD",
+    genre: "观察力 · 翻牌整理",
+    accent: "#b4a3ff",
+  },
+  "arrow-game": {
+    english: "ARROW RESCUE",
+    genre: "方向感 · 益智挑战",
+    accent: "#79dece",
+  },
+};
+const shortName = (game) => (game.displayName || game.name).split(" · ")[0];
+
 export default function Home() {
-  const featured = catalog.filter((g) => g.featured);
+  const [activeId, setActiveId] = useState(
+    () => (catalog.find((game) => game.id === "slay-game") || catalog[0])?.id,
+  );
+  const [autoplay, setAutoplay] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [inView, setInView] = useState(false);
+  const section = useRef(null);
+  const reduced = useReducedMotion();
+  const surface = usePointerSurface(4);
+  const spotlight = catalog.find((game) => game.id === activeId) || catalog[0];
+  const running =
+    catalog.length > 1 &&
+    autoplay &&
+    !reduced &&
+    !hovered &&
+    !focused &&
+    visible &&
+    inView;
+
+  useEffect(() => {
+    const update = () => setVisible(!document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    const element = section.current;
+    const observer =
+      window.IntersectionObserver && element
+        ? new IntersectionObserver(
+            ([entry]) =>
+              setInView(entry.isIntersecting && entry.intersectionRatio >= 0.2),
+            { threshold: 0.2 },
+          )
+        : null;
+    if (observer) observer.observe(element);
+    else setInView(true);
+    return () => {
+      document.removeEventListener("visibilitychange", update);
+      observer?.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => {
+      setActiveId(
+        (id) =>
+          catalog[
+            (catalog.findIndex((game) => game.id === id) + 1) % catalog.length
+          ].id,
+      );
+    }, 9000);
+    return () => window.clearTimeout(timer);
+  }, [activeId, running]);
+
+  if (!spotlight)
+    return (
+      <div className="page">
+        <GameGrid games={[]} />
+      </div>
+    );
+  const mood = moods[spotlight.id] || {
+    english: "PLAY SOMETHING GOOD",
+    genre: "独立游戏",
+    accent: "#ff8b5c",
+  };
+  const Orientation =
+    spotlight.orientation === "portrait" ? Smartphone : Monitor;
+
   return (
-    <div className="page home">
-      <section className="hero">
-        <div className="hero-copy">
+    <div
+      className="page home"
+      data-motion-active={inView && visible && !reduced}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setFocused(false);
+      }}
+    >
+      <div className="ambient-field" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="home-intro">
+        <div>
           <span className="eyebrow">
-            <span /> 你的日常快乐补给站
+            <Gamepad2 size={16} /> THE PLAY ROOM
           </span>
           <h1>
-            生活暂停一下，
-            <br />
-            快乐<span className="orange-text">开始游戏。</span>
+            好游戏，<span className="kinetic-title">打开就玩</span>
+            <span>.</span>
           </h1>
-          <p>
-            不必下载，即点即玩。
-            <br />
-            在小小的游戏世界，发现简单的快乐。
-          </p>
-          <Link className="button primary" to="/games">
-            <Play size={18} fill="currentColor" />
-            探索全部游戏
-          </Link>
-          <div className="hero-notes">
-            <span>
-              <MousePointer2 size={16} />
-              即点即玩
-            </span>
-            <span>
-              <ShieldCheck size={16} />
-              无需登录
-            </span>
-            <span>
-              <Coffee size={16} />
-              轻松一刻
-            </span>
-          </div>
         </div>
-        <div className="hero-art" aria-label="卡牌与益智游戏主题插画">
-          <span className="art-spark spark-one">✦</span>
-          <span className="art-spark spark-two">✦</span>
-          <div className="floating-pill">
-            <Sparkles size={17} /> 小游戏，大快乐
-          </div>
-          <div className="hero-art-card">
-            <img src="/images/card-cover.svg" alt="卡牌主题插画" />
+        <p>
+          {catalog.length} 款独立小游戏
+          <br />
+          下一局，由你选择。
+        </p>
+      </div>
+      <section
+        ref={section}
+        className="spotlight"
+        aria-label="本期主推游戏"
+        style={{ "--game-accent": mood.accent }}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setHovered(true);
+        }}
+        onPointerLeave={() => setHovered(false)}
+      >
+        <div className="spotlight-copy">
+          <div className="spotlight-story" key={spotlight.id}>
+            <span className="spotlight-kicker">
+              <Sparkles size={16} /> 发现你的下一局
+            </span>
             <div>
-              <span>今日推荐</span>
-              <strong>Card Game</strong>
-              <Link to="/games/card-game" aria-label="查看 Card Game">
-                <Play size={22} fill="currentColor" />
+              <p className="spotlight-genre">{mood.genre}</p>
+              <h2>{shortName(spotlight)}</h2>
+              <p className="spotlight-english">{mood.english}</p>
+            </div>
+            <p className="spotlight-description">{spotlight.description}</p>
+            <div className="spotlight-actions">
+              <Link className="button primary" to={`/play/${spotlight.id}`}>
+                <Play size={17} fill="currentColor" />
+                立即玩
+              </Link>
+              <Link className="spotlight-details" to={`/games/${spotlight.id}`}>
+                了解游戏
               </Link>
             </div>
+            <span className="spotlight-meta">
+              <Orientation size={15} />
+              {spotlight.orientation === "portrait" ? "竖屏体验" : "横屏体验"}
+              <span>无需下载</span>
+            </span>
           </div>
-          <div className="mini-art-card">
-            <img src="/images/arrow-cover.svg" alt="方向益智主题插画" />
-            <span>动动脑，更有趣！</span>
+        </div>
+        <Link
+          {...surface}
+          className="spotlight-visual"
+          to={`/play/${spotlight.id}`}
+          aria-label={`立即玩 ${spotlight.displayName || spotlight.name}`}
+        >
+          <span className="viewport-grid" aria-hidden="true" />
+          <span className="visual-caption">
+            GAME PREVIEW <span>实机画面</span>
+          </span>
+          <div
+            key={spotlight.id}
+            className={`spotlight-screen ${spotlight.orientation}`}
+          >
+            <img
+              src={spotlight.cover}
+              alt={`${spotlight.displayName || spotlight.name} 实机画面`}
+              fetchPriority="high"
+            />
           </div>
-          <span className="art-caption">JUST ONE MORE GAME.</span>
-        </div>
-      </section>
-      <div className="welcome-strip">
-        <span>
-          <Sparkles size={19} />
-          <strong>欢迎来到你的游戏角落</strong>
-        </span>
-        <p>独立小游戏，认真收集每一份快乐。</p>
-        <span className="strip-count">{catalog.length} 款已注册游戏</span>
-      </div>
-      <section className="section">
-        <SectionTitle
-          icon={Sparkles}
-          title="精选推荐"
-          text="从这里开始，总有一款合你心意"
-          to="/games?featured=true"
-        />
-        <GameGrid games={featured} />
-      </section>
-      <section className="section">
-        <SectionTitle
-          icon={Grid2X2}
-          title="今天，想玩点什么？"
-          text="跟着心情，选一个分类"
-        />
-        <CategoryMenu tiles />
-      </section>
-      <div className="discovery-columns">
-        <section className="section">
-          <SectionTitle
-            icon={Flame}
-            title="热门游戏"
-            text="暂以编辑精选展示，尚无热度数据"
-            to="/games?sort=popular"
-          />
-          <GameGrid games={featured} compact />
-        </section>
-        <section className="section">
-          <SectionTitle
-            icon={Clock3}
-            title="最新加入"
-            text="新鲜的快乐，陆续抵达"
-            to="/games?sort=newest"
-          />
-          <GameGrid
-            games={[...catalog]
-              .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-              .slice(0, 2)}
-            compact
-          />
-        </section>
-      </div>
-      <section className="section">
-        <SectionTitle
-          icon={Grid2X2}
-          title="所有游戏"
-          text="慢慢挑，快乐不着急"
-          to="/games"
-        />
-        <GameGrid games={catalog} />
-      </section>
-      <div className="closing-note">
-        <span className="closing-icon">
-          <Coffee size={34} />
-        </span>
-        <div>
-          <h2>让快乐，简单一点。</h2>
-          <p>打开浏览器，给自己一局游戏的时间。</p>
-        </div>
-        <Link className="button secondary" to="/games">
-          去游戏库逛逛
+          <span className="visual-hint">点击画面，即刻开玩</span>
+          <span className="visual-play">
+            <Play size={22} fill="currentColor" />
+          </span>
         </Link>
-      </div>
+        {catalog.length > 1 && (
+          <div
+            className="spotlight-switcher"
+            role="group"
+            aria-label="切换主推游戏"
+          >
+            {catalog.map((game) => (
+              <button
+                key={game.id}
+                type="button"
+                className="spotlight-tab"
+                aria-label={`主推：${shortName(game)}`}
+                aria-pressed={game.id === spotlight.id}
+                onClick={() => {
+                  setActiveId(game.id);
+                  setAutoplay(false);
+                }}
+              >
+                <img src={game.cover} alt="" />
+                <span>
+                  {shortName(game)}
+                  <small>{game.subtitle}</small>
+                </span>
+                {game.id === spotlight.id && (
+                  <span
+                    key={`${activeId}-${running}`}
+                    className="spotlight-progress"
+                    data-running={running}
+                    aria-hidden="true"
+                  >
+                    <i />
+                  </span>
+                )}
+              </button>
+            ))}
+            {!reduced && (
+              <button
+                type="button"
+                className="spotlight-autoplay"
+                aria-label={autoplay ? "暂停自动切换" : "开启自动切换"}
+                aria-pressed={autoplay}
+                onClick={() => setAutoplay((value) => !value)}
+              >
+                {autoplay ? <Pause size={17} /> : <Play size={17} />}
+              </button>
+            )}
+          </div>
+        )}
+      </section>
+      <section
+        className="section home-library"
+        aria-labelledby="more-games-title"
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setHovered(true);
+        }}
+        onPointerLeave={() => setHovered(false)}
+      >
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">KEEP EXPLORING</span>
+            <h2 id="more-games-title">还有这些，也值得一玩</h2>
+          </div>
+          <Link className="text-link" to="/games">
+            全部游戏 <span>{catalog.length}</span>
+          </Link>
+        </div>
+        <GameGrid games={catalog.filter((game) => game.id !== spotlight.id)} />
+      </section>
     </div>
   );
 }

@@ -1,47 +1,42 @@
-﻿import { Link } from "react-router-dom";
-import { Play, Box, Clock3 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Play } from "lucide-react";
 import { categoryName } from "../data/catalog";
+import usePointerSurface from "../hooks/usePointerSurface";
+
 export default function GameCard({ game, compact = false }) {
+  const title = game.displayName || game.name;
+  const surface = usePointerSurface(3);
   return (
-    <Link
-      to={`/games/${game.id}`}
-      className={`game-card ${compact ? "compact" : ""}`}
-    >
-      <div className="card-cover">
-        <img
-          src={game.cover}
-          alt={`${game.name} 主题插画封面`}
-          loading="lazy"
-        />
-        <span className="cover-label">
-          {game.integrationStatus === "pending" ? (
-            <>
-              <Clock3 size={13} /> 待接入
-            </>
-          ) : (
-            <>
-              <Box size={13} />{" "}
-              {game.engine === "html5" ? "HTML5" : "Unity WebGL"}
-            </>
-          )}
-        </span>
+    <article {...surface} className={`game-card ${compact ? "compact" : ""}`}>
+      <Link
+        className={`card-cover ${game.orientation}`}
+        to={`/play/${game.id}`}
+        aria-label={`立即玩 ${title}`}
+      >
+        <img src={game.cover} alt={`${title} 实机画面`} loading="lazy" />
         <span className="card-play">
-          <Play fill="currentColor" size={21} />
+          <Play fill="currentColor" size={19} />
         </span>
-      </div>
+      </Link>
       <div className="card-body">
-        <div className="card-title">
-          <h3>{game.name}</h3>
-          <span className={`category-tag ${game.category.toLowerCase()}`}>
-            {categoryName(game.category).replace("游戏", "")}
-          </span>
+        <div className="card-meta">
+          <span>{categoryName(game.category).replace("游戏", "")}</span>
+          <span>{game.orientation === "portrait" ? "竖屏" : "横屏"}</span>
         </div>
+        <h3>
+          <Link to={`/games/${game.id}`}>{title}</Link>
+        </h3>
         <p>{game.subtitle || game.description}</p>
         <div className="card-bottom">
-          <span>{game.tags?.join(" · ")}</span>
-          <span>查看游戏</span>
+          <Link className="card-start" to={`/play/${game.id}`}>
+            <Play size={14} fill="currentColor" />
+            立即玩
+          </Link>
+          <Link className="card-details" to={`/games/${game.id}`}>
+            游戏详情
+          </Link>
         </div>
       </div>
-    </Link>
+    </article>
   );
 }

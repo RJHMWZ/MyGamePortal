@@ -4,14 +4,21 @@
 
 ## 本地运行
 
-实际开发目录为 `D:\GameDevelopment\MyGamePortal`，不是需求文本中的 `D:\GameDevelopment\my-game-portal`。请在实际目录运行：
+当前电脑的项目目录为 `D:\UnityProject\MyGamePortal`。其他电脑请使用实际克隆目录。
+
+运行环境使用 Node.js 24.x LTS，建议 24.15.0 或更新的 24.x 版本，以满足测试依赖要求。从 https://nodejs.org/en/download 下载 Windows x64 的 `.msi` 安装包，保留 npm 和添加 PATH 的默认选项，安装后重新打开 PowerShell。运行 `node --version` 和 `npm.cmd --version` 确认安装成功。网站运行不需要另外安装 Unity 编辑器、数据库、Python 或 Docker。
+
+首次安装与启动（已有锁文件，使用 `npm ci` 安装对应版本）：
 
 ```powershell
-npm.cmd install
+cd D:\UnityProject\MyGamePortal
+npm.cmd ci
 npm.cmd run dev
 ```
 
 浏览器访问终端显示的地址，当前为 http://localhost:5173/ 。Windows PowerShell 限制执行 npm.ps1 时，使用 npm.cmd，无需更改系统执行策略。现有开发服务器可以继续使用；配置或依赖变化后若未自动刷新，可重新启动。
+
+也可双击项目根目录的 `start-local.cmd`。脚本会在首次缺少依赖时安装，然后在 http://localhost:5173/ 启动本机开发服务器。保持窗口打开，按 Ctrl+C 停止；重启电脑后需再次启动。此方式用于本机运行，不会发布到公网，也没有配置开机自启。
 
 构建与本地检查生产产物：
 
