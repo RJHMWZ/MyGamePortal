@@ -12,7 +12,7 @@ const server = await createServer({
 });
 try {
   const cases = [
-    ["/", "/src/pages/Home.jsx", "/", "打开就玩"],
+    ["/", "/src/pages/Home.jsx", "/", "发现你的下一局"],
     [
       "/games?category=Casual",
       "/src/pages/Games.jsx",

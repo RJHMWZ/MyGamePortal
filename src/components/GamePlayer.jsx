@@ -394,9 +394,6 @@ export default function GamePlayer({ game }) {
             表示完整适应窗口，放大后可滚动查看。
           </p>
         </div>
-        <p>
-          游戏内的进度条显示实际加载进度。遇到问题时可重新加载，或返回游戏库选择其他游戏。
-        </p>
       </div>
     </>
   );

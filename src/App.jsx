@@ -1,7 +1,6 @@
 ﻿import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Header from "./components/Header";
-import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Games from "./pages/Games";
 import GameDetail from "./pages/GameDetail";
@@ -36,7 +35,6 @@ export default function App() {
           />
         </Routes>
       </main>
-      <Footer />
     </BrowserRouter>
   );
 }

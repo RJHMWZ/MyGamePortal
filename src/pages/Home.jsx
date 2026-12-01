@@ -6,7 +6,6 @@ import {
   Monitor,
   Smartphone,
   Sparkles,
-  Gamepad2,
 } from "lucide-react";
 import { catalog } from "../data/catalog";
 import GameGrid from "../components/GameGrid";
@@ -116,22 +115,6 @@ export default function Home() {
         <span />
         <span />
         <span />
-      </div>
-      <div className="home-intro">
-        <div>
-          <span className="eyebrow">
-            <Gamepad2 size={16} /> THE PLAY ROOM
-          </span>
-          <h1>
-            好游戏，<span className="kinetic-title">打开就玩</span>
-            <span>.</span>
-          </h1>
-        </div>
-        <p>
-          {catalog.length} 款独立小游戏
-          <br />
-          下一局，由你选择。
-        </p>
       </div>
       <section
         ref={section}

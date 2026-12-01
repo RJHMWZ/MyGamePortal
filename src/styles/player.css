@@ -177,7 +177,7 @@
 .player-help {
   margin-top: 25px;
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1fr;
   gap: 40px;
   color: #8a967d;
   font-size: 0.85rem;
@@ -188,11 +188,6 @@
 }
 .player-help p {
   margin-bottom: 8px;
-}
-.player-help > p {
-  border-left: 1px solid var(--line);
-  padding-left: 25px;
-  font-size: 0.8rem;
 }
 /* Player sizing is owned by the portal; Unity builds remain untouched. */
 .player-stage.adjustable-stage {

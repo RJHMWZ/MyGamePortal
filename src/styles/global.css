@@ -67,7 +67,7 @@ select:focus-visible {
   outline-offset: 4px;
 }
 main {
-  min-height: calc(100dvh - 164px);
+  min-height: calc(100dvh - 84px);
 }
 .page {
   width: min(1240px, calc(100% - 80px));
