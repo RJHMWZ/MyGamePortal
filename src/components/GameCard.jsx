@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
 import { Play } from "lucide-react";
 import { categoryName } from "../data/catalog";
-import usePointerSurface from "../hooks/usePointerSurface";
 
 export default function GameCard({ game, compact = false }) {
   const title = game.displayName || game.name;
-  const surface = usePointerSurface(3);
   return (
-    <article {...surface} className={`game-card ${compact ? "compact" : ""}`}>
+    <article className={`game-card ${compact ? "compact" : ""}`}>
       <Link
         className={`card-cover ${game.orientation}`}
         to={`/play/${game.id}`}

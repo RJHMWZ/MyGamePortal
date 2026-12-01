@@ -2,14 +2,43 @@
 
 :root {
   font-family: Inter, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
-  color: #22252b;
-  background: #fafafa;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --orange: #e96535;
-  --muted: #71747d;
-  --line: #e5e6e9;
+  --bg-primary: #120b18;
+  --bg-secondary: #1b1025;
+  --surface: #35172f;
+  --surface-raised: #54213f;
+  --text-primary: #fff9fd;
+  --text-secondary: #d0b9cf;
+  --text-muted: #b69db5;
+  --brand: #ec456b;
+  --brand-light: #fa7595;
+  --accent-teal: #c96a9a;
+  --accent-blue: #b78bd2;
+  --orange: var(--brand);
+  --muted: var(--text-secondary);
+  --line: #ffa5cd29;
+  --line-strong: #ffa5cd45;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --shadow-card: 0 4px 16px #00000016;
+  --shadow-raised: 0 12px 28px #00000026;
+  --shadow-brand: 0 6px 20px #ec456b2b;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --motion-fast: 160ms;
+  --motion-normal: 240ms;
 }
 * {
   box-sizing: border-box;
@@ -204,28 +233,9 @@ main {
   font-weight: 650;
   letter-spacing: 0.15em;
 }
-.home-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 28px;
-  gap: 20px;
-}
-.home-intro h1 {
-  font-size: clamp(1.9rem, 3vw, 2.65rem);
-  margin: 10px 0 0;
-  line-height: 1.35;
-  font-weight: 800;
-}
-.home-intro h1 > span,
 .page-intro h1 > span {
   color: var(--orange);
   margin-left: 3px;
-}
-.home-intro > p {
-  color: var(--muted);
-  font-size: 0.875rem;
-  margin: 0 0 3px;
 }
 .spotlight {
   display: grid;
@@ -254,12 +264,6 @@ main {
   color: #78665e;
   font-size: 0.8125rem;
   margin: 0 0 8px;
-}
-.spotlight h2 {
-  font-size: clamp(2.1rem, 3vw, 3rem);
-  margin: 0 0 6px;
-  line-height: 1.2;
-  font-weight: 850;
 }
 .spotlight-english {
   margin: 0;
@@ -530,37 +534,6 @@ main {
 .home-library .card-body p {
   margin-bottom: 15px;
 }
-.site-footer {
-  border-top: 1px solid var(--line);
-  background: white;
-}
-.footer-inner {
-  width: min(1240px, calc(100% - 80px));
-  margin: auto;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  min-height: 80px;
-  color: #787b84;
-  font-size: 0.75rem;
-}
-.footer-brand {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #454953;
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  margin-right: auto;
-}
-.footer-brand > span {
-  font-weight: 400;
-  font-size: 0.75rem;
-  color: #8b8e96;
-}
-.footer-inner > a:last-child:hover {
-  color: var(--orange);
-}
 .page-intro {
   margin: 9px 0 32px;
 }
@@ -814,9 +787,6 @@ main {
 .player-help h2 {
   color: #3c4452;
 }
-.player-help > p {
-  font-size: 0.875rem;
-}
 .display-settings {
   background: #272f3d;
   color: #dce1eb;
@@ -875,8 +845,7 @@ main {
 }
 @media (max-width: 850px) {
   .page,
-  .header-inner,
-  .footer-inner {
+  .header-inner {
     width: calc(100% - 40px);
   }
   .header-inner {
@@ -898,18 +867,12 @@ main {
   .header-search {
     width: 145px;
   }
-  .home-intro > p {
-    display: none;
-  }
   .spotlight {
     grid-template-columns: 1fr 1.25fr;
   }
   .spotlight-copy {
     padding: 24px;
     gap: 16px;
-  }
-  .spotlight h2 {
-    font-size: 2.1rem;
   }
   .spotlight-description {
     font-size: 0.875rem;
@@ -1013,13 +976,6 @@ main {
     min-height: 44px;
     font-size: 0.875rem;
   }
-  .home-intro {
-    margin-bottom: 22px;
-  }
-  .home-intro h1 {
-    font-size: clamp(1.6rem, 7vw, 2.1rem);
-    margin-top: 9px;
-  }
   .eyebrow {
     font-size: 0.75rem;
   }
@@ -1057,9 +1013,6 @@ main {
   }
   .spotlight-kicker {
     font-size: 0.8125rem;
-  }
-  .spotlight h2 {
-    font-size: 2.25rem;
   }
   .spotlight-genre {
     margin-bottom: 7px;
@@ -1166,17 +1119,6 @@ main {
   .library .card-cover {
     aspect-ratio: 16/10;
   }
-  .footer-inner {
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 22px 0;
-  }
-  .footer-brand {
-    width: 100%;
-  }
-  .footer-inner > a:last-child {
-    margin-left: auto;
-  }
   .detail-sections {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1227,10 +1169,6 @@ main {
   .player-help {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-  .player-help > p {
-    border: 0;
-    padding: 0;
   }
   .player-shell:fullscreen .player-toolbar,
   .player-shell.theater .player-toolbar {

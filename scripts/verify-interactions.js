@@ -201,13 +201,13 @@ try {
     React.createElement(MemoryRouter, null, React.createElement(Home)),
   );
   await click(host.querySelector('button[aria-label="主推：翻牌整理"]'));
-  assert.equal(host.querySelector(".spotlight h2").textContent, "翻牌整理");
+  assert.equal(host.querySelector(".spotlight-title").textContent, "翻牌整理");
   assert.equal(
     host.querySelector(".spotlight-actions .primary").getAttribute("href"),
     "/play/card-game",
   );
   await click(host.querySelector('button[aria-label="主推：箭头解围"]'));
-  assert.equal(host.querySelector(".spotlight h2").textContent, "箭头解围");
+  assert.equal(host.querySelector(".spotlight-title").textContent, "箭头解围");
   assert.equal(
     host.querySelectorAll('.spotlight-tab[aria-pressed="true"]').length,
     1,

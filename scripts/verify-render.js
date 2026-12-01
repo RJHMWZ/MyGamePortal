@@ -56,7 +56,7 @@ try {
     );
     assert.ok(html.includes(expected), url);
     if (url === "/") {
-      assert.equal((html.match(/class="game-card /g) || []).length, 2);
+      assert.equal((html.match(/class="game-card /g) || []).length, 3);
       assert.ok(html.includes('href="/play/slay-game"'));
       assert.ok(html.includes('href="/play/card-game"'));
       assert.ok(html.includes('href="/play/arrow-game"'));

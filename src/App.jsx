@@ -17,24 +17,26 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollReset />
-      <Header />
-      <main id="main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/games" element={<Games />} />
-          <Route path="/games/:id" element={<GameDetail />} />
-          <Route path="/play/:id" element={<PlayGame />} />
-          <Route
-            path="*"
-            element={
-              <EmptyState
-                title="这个页面走丢了"
-                description="去游戏库，发现下一份快乐。"
-              />
-            }
-          />
-        </Routes>
-      </main>
+      <div className="dashboard-shell">
+        <Header />
+        <main id="main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/games" element={<Games />} />
+            <Route path="/games/:id" element={<GameDetail />} />
+            <Route path="/play/:id" element={<PlayGame />} />
+            <Route
+              path="*"
+              element={
+                <EmptyState
+                  title="这个页面走丢了"
+                  description="去游戏库，发现下一份快乐。"
+                />
+              }
+            />
+          </Routes>
+        </main>
+      </div>
     </BrowserRouter>
   );
 }
