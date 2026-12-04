@@ -419,10 +419,6 @@ main {
     border-color 0.2s,
     box-shadow 0.2s;
 }
-.game-card:hover {
-  border-color: #c7c9d0;
-  box-shadow: 0 9px 24px #20243209;
-}
 .card-cover {
   display: block;
   aspect-ratio: 16/10;
@@ -438,9 +434,6 @@ main {
 }
 .card-cover.portrait img {
   object-fit: contain;
-}
-.card-cover:hover img {
-  transform: scale(1.035);
 }
 .card-play {
   width: 39px;

@@ -15,17 +15,18 @@ const moods = {
   "slay-game": {
     english: "SLAY THE NIAN",
     genre: "像素风 · 春节卡牌",
-    accent: "#f59cb6",
+    accent: "#ffad78",
+    preview: "/images/gameplay/slay-game-adventure.png",
   },
   "card-game": {
     english: "SORT CARD",
     genre: "观察力 · 翻牌整理",
-    accent: "#c9a1ed",
+    accent: "#a5a9ff",
   },
   "arrow-game": {
     english: "ARROW RESCUE",
     genre: "方向感 · 益智挑战",
-    accent: "#e5b2d5",
+    accent: "#f4cd7b",
   },
 };
 const shortName = (game) => (game.displayName || game.name).split(" · ")[0];
@@ -109,20 +110,19 @@ export default function Home() {
           setFocused(false);
       }}
     >
-      <div className="home-feature-layout">
+      <div className="home-feature-layout" style={{ "--game-accent": mood.accent }}>
         <section
           ref={section}
           className="spotlight"
           data-orientation={spotlight.orientation}
           aria-label="本期主推游戏"
-          style={{ "--game-accent": mood.accent }}
           onPointerEnter={(event) => {
             if (event.pointerType === "mouse") setHovered(true);
           }}
           onPointerLeave={() => setHovered(false)}
         >
           <div className="spotlight-copy">
-            <div className="spotlight-story" key={spotlight.id}>
+            <div className="spotlight-story">
               <span className="spotlight-kicker">
                 <Sparkles size={16} /> 发现你的下一局
               </span>
@@ -156,16 +156,23 @@ export default function Home() {
             <span className="visual-caption">
               GAME PREVIEW <span>实机画面</span>
             </span>
-            <div
-              key={spotlight.id}
-              className={`spotlight-screen ${spotlight.orientation}`}
-            >
-              <img
-                src={spotlight.cover}
-                alt={`${spotlight.displayName || spotlight.name} 实机画面`}
-                fetchPriority="high"
-              />
-            </div>
+            {catalog.map((game) => {
+              const active = game.id === spotlight.id;
+              return (
+                <div
+                  key={game.id}
+                  className={`spotlight-screen ${game.orientation}`}
+                  data-active={active}
+                  aria-hidden={!active}
+                >
+                  <img
+                    src={moods[game.id]?.preview || game.cover}
+                    alt={`${game.displayName || game.name} 实机画面`}
+                    fetchPriority={active ? "high" : undefined}
+                  />
+                </div>
+              );
+            })}
             <span className="visual-hint">点击画面，即刻开玩</span>
             <span className="visual-play">
               <Play size={22} fill="currentColor" />

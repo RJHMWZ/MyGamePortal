@@ -163,6 +163,25 @@ try {
   await type(input, "Card");
   assert.equal(host.querySelectorAll(".library .game-card").length, 1);
   assert.equal(input.value, "Card");
+  await click(host.querySelector(".category-menu button:nth-child(2)"));
+  const summary = host.querySelector(".collection-summary");
+  assert.equal(
+    summary.firstElementChild.textContent,
+    "卡牌游戏 · “Card”的搜索结果",
+  );
+  assert.equal(summary.lastElementChild.textContent, "1 款游戏");
+  await click(host.querySelector('button[aria-label="清除搜索"]'));
+  assert.equal(
+    host.querySelector("#test-location").textContent,
+    "/games?category=Card",
+  );
+  assert.equal(document.activeElement, input);
+  assert.equal(input.value, "");
+  assert.equal(summary.firstElementChild.textContent, "卡牌游戏");
+  assert.equal(summary.lastElementChild.textContent, "2 款游戏");
+  assert.equal(host.querySelectorAll(".library .game-card").length, 2);
+  console.log("清除搜索检查通过：保留分类与输入框焦点，摘要和结果同步更新。");
+
   const headerInput = host.querySelector("input[aria-label='搜索游戏']");
   await act(() =>
     headerInput.dispatchEvent(
@@ -200,14 +219,28 @@ try {
   await mount(
     React.createElement(MemoryRouter, null, React.createElement(Home)),
   );
+  assert.equal(
+    host
+      .querySelector('.spotlight-screen[data-active="true"] img')
+      .getAttribute("src"),
+    "/images/gameplay/slay-game-adventure.png",
+  );
+  assert.equal(
+    host.querySelector(".spotlight-tab img").getAttribute("src"),
+    "/images/gameplay/slay-game.png",
+  );
   await click(host.querySelector('button[aria-label="主推：翻牌整理"]'));
   assert.equal(host.querySelector(".spotlight-title").textContent, "翻牌整理");
   assert.equal(
     host.querySelector(".spotlight-actions .primary").getAttribute("href"),
     "/play/card-game",
   );
-  await click(host.querySelector('button[aria-label="主推：箭头解围"]'));
+  await click(host.querySelector('button[aria-label="推荐 箭头解围"]'));
   assert.equal(host.querySelector(".spotlight-title").textContent, "箭头解围");
+  assert.equal(
+    host.querySelector(".library-item.is-selected .library-play").getAttribute("href"),
+    "/play/arrow-game",
+  );
   assert.equal(
     host.querySelectorAll('.spotlight-tab[aria-pressed="true"]').length,
     1,
