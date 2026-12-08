@@ -253,7 +253,7 @@ try {
         ),
       ].map((link) => link.getAttribute("href")),
     ).size,
-    3,
+    4,
   );
   assert.ok(host.querySelector('button[aria-label="开启自动切换"]'));
   console.log(

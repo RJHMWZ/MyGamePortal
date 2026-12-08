@@ -57,18 +57,20 @@ test("名称搜索、分类、推荐与排序可组合，且不改变源数据",
     selectGames({ featured: true }).some((game) => game.id === "slay-game"),
   );
   assert.equal(selectGames({ query: "春节" })[0].id, "slay-game");
-  assert.equal(selectGames({ sort: "newest" })[0].id, "slay-game");
+  assert.equal(selectGames({ sort: "newest" })[0].id, "puzzle-game");
   assert.equal(selectGames({ sort: "popular" })[0].featured, true);
   assert.equal(findGame("unknown"), undefined);
 });
-test("三款真实 Unity 游戏的完整构建可用", () => {
+test("四款 Unity 游戏的完整构建可用", () => {
   const manifest = inspectGames();
   assert.equal(manifest["card-game"].available, true);
   assert.equal(manifest["arrow-game"].available, true);
+  assert.equal(manifest["puzzle-game"].available, true);
   assert.equal(manifest["slay-game"].available, true);
   assert.deepEqual(Object.keys(manifest).sort(), [
     "arrow-game",
     "card-game",
+    "puzzle-game",
     "slay-game",
   ]);
 });

@@ -56,10 +56,11 @@ try {
     );
     assert.ok(html.includes(expected), url);
     if (url === "/") {
-      assert.equal((html.match(/class="game-card /g) || []).length, 3);
+      assert.equal((html.match(/class="game-card /g) || []).length, 4);
       assert.ok(html.includes('href="/play/slay-game"'));
       assert.ok(html.includes('href="/play/card-game"'));
       assert.ok(html.includes('href="/play/arrow-game"'));
+      assert.ok(html.includes('href="/play/puzzle-game"'));
       assert.ok(!html.includes("热门游戏"));
     }
     console.log(`组件渲染通过 ${url}`);

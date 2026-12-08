@@ -28,6 +28,12 @@ const moods = {
     genre: "方向感 · 益智挑战",
     accent: "#f4cd7b",
   },
+  "puzzle-game": {
+    english: "BLUZZLE",
+    genre: "花卉主题 · 益智挑战",
+    accent: "#bdd8aa",
+    preview: "/images/gameplay/puzzle-game-flower.png",
+  },
 };
 const shortName = (game) => (game.displayName || game.name).split(" · ")[0];
 

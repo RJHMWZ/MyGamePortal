@@ -55,7 +55,7 @@ scripts/
   verify-http.js   # HTTP 路由与 Unity 资源检查
   verify-render.js # React 组件服务端渲染冒烟检查
   verify-client.js # 开发服务器前端模块链检查，检测依赖 504
-public/images/     # 三款已注册游戏的本地 SVG 主题插画，不是实机截图
+public/images/     # 游戏封面和实机截图
 public/favicon.svg # 本地 Logo 图标
 ```
 
@@ -68,12 +68,13 @@ public/favicon.svg # 本地 Logo 图标
 | card-game | /games/card-game/index.html | 完整构建存在，Unity 标题 SortCard |
 | arrow-game | /games/Arrow-game/index.html | 完整构建存在，Unity 标题 ArrowRescue3D |
 | slay-game | /games/Slay-game/index.html | 春节主题卡牌，完整构建存在，Unity 标题 SlayTheNian |
+| puzzle-game | /games/Puzzle-game/index.html | 花朵翻转与花纹拼图，Unity 标题 Bluzzle |
 
-当前注册 Card、Arrow 和春节卡牌三款真实游戏，不展示占位游戏。资源目录区分大小写，未来 Linux 部署也必须保留 `Arrow-game` 和 `Slay-game` 大写首字母。Puzzle 是 Arrow 所属的益智分类。春节卡牌属于 Card，加入推荐区域和最新游戏，支持用“春节”搜索。
+益智分类包含 Arrow 和 Bluzzle，使用 `Bluzzle` 或“花间谜题”可搜索新游戏。Linux 部署时，`Arrow-game`、`Slay-game` 和 `Puzzle-game` 的资源目录首字母必须保留大写。Bluzzle 接入时将 Brotli 构建文件解压为普通静态资源，并更新入口的三个文件路径。
 
 三套现有 Unity 文件均未修改。Card、Arrow 的原始 SHA-256 记录在 `docs/unity-original-hashes.json`，春节卡牌记录在 `docs/slay-original-hashes.json`。
 
-当前所有游戏热度为 0。热门区域使用编辑精选并明确说明，没有伪造玩家数。日期为本次接入日期。封面明确标注为主题插画；真实截图未提供，截图区域显示待补充。
+当前所有游戏热度为 0。游戏库封面使用实机截图，Bluzzle 的详情页还提供「花朵翻转」第 1 关截图。
 
 ## 新增 Unity WebGL 游戏
 
@@ -82,7 +83,7 @@ public/favicon.svg # 本地 Logo 图标
 3. engine 设为 `unity-webgl`，gameUrl 例如 `/games/my-game/index.html`。category 为 Card / Puzzle / Casual / Sorting / Strategy；orientation 为 landscape / portrait / auto。
 4. 将自有封面与真实截图放入 public/images，配置以 `/images/` 开头的路径。没有截图可以保留空数组。
 5. 可选字段：subtitle、tags、controls、publishedAt（YYYY-MM-DD）、popularity（真实统计值；没有统计请填 0）、displaySize（默认设计画面宽高，例如 `{ width: 1080, height: 1920 }`）。viewport 仅用于没有适配器的旧模板回退。
-6. 当前三款游戏启用 `displayAdapter: 'unity-template-v1'`，与门户约定使用同源 Unity 默认模板的 `#unity-container`、`#unity-canvas` 和 `#unity-footer`。门户仅在 iframe 入口加载后附加运行时显示样式，使 canvas 跟随选定比例，并为原始底栏预留 38px；保留原生加载与错误界面。原始 HTML、CSS、构建文件和资源路径均不修改，不访问 Unity 实例或跨域 DOM。新游戏只有采用相同模板时才应启用这个适配器，自定义模板需要另行定义适配契约。
+6. 当前四款游戏启用 `displayAdapter: 'unity-template-v1'`，适用于包含 `#unity-container`、`#unity-canvas` 和 `#unity-footer` 的同源 Unity 默认模板。iframe 加载后，门户附加显示样式，使 canvas 跟随选定比例，并为底栏预留 38px。自定义模板需要另行定义适配契约。
 7. 刷新本地页面。开发资源清单会重新检查磁盘；更新注册表后建议重启 Vite，生产环境必须重新构建，以更新 `game-manifest.json`。
 
 资源验证器支持当前 Unity 常见 `buildUrl + '/构建文件'` 模板，并检查 loader/data/framework/wasm 引用和模板资源。若将来使用自定义 Unity 模板、变量生成文件名或外部 CDN，应扩展验证器，不能将未验证的资源标成可用。
@@ -144,11 +145,11 @@ npm.cmd run build
 
 另通过 jsdom 组件交互测试覆盖顶部导航与页面分类同步、中文 IME 组词及选词 Enter、搜索、自定义尺寸与横竖屏切换、设置恢复/存储、iframe 不因设置更新而重建、显示适配器的添加与清理。jsdom 为开发测试依赖，不进入网站运行包；它不提供真实 GPU、全屏或系统输入法环境，仍需实际浏览器验收。
 
-当前环境没有可用的浏览器自动化通道，因此未完成 Windows Chrome 实际试玩、全屏按钮交互、截图视觉检查、Android 与 iPhone Safari 实机验收；不能将资源存在及 HTTP 成功等同于引擎已运行成功。
+Bluzzle 已通过 Windows Chrome 的浏览器检查，从游戏库进入详情页和播放器，并打开两种玩法的第 1 关。移动端和全屏交互尚待实机验收。
 
 渲染检查使用独立的 `node_modules/.vite-render-check` 缓存并关闭测试实例的 devtools，避免第二个 Vite 实例覆盖运行中开发服务器的预构建依赖，引起前端模块 504 和白屏。`verify-client.js` 在渲染检查前后均检查了实际开发服务器的前端模块链。
 
-未解决事项：真实截图待补充；真实 HTML5 游戏待接入；两套 Unity 的移动端性能、方向及全屏体验待实机确认；没有真实热度统计。
+未解决事项：真实 HTML5 游戏待接入，Unity 游戏的移动端性能、方向及全屏体验待实机确认，暂无真实热度统计。
 
 ## 未来服务器部署
 
